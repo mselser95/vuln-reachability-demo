@@ -93,6 +93,15 @@ under go1.26.6.
 The script is idempotent: it rewrites its own evidence files each run and
 leaves nothing behind that a second run would trip over.
 
+**How reproducible, measured rather than claimed.** The committed evidence was
+written by a run in this repo; a fresh `git clone` of the same commit was then
+run in a temp directory, and `git status` in the clone reported **one** modified
+file out of nine — `05-sbom-uncalled.cyclonedx.json`, differing only in its
+`serialNumber` (a fresh UUID per document, as CycloneDX requires) and its
+`timestamp`. Everything else was byte-identical, the compiled binary's
+`sha256:5d5b3b26…` included, which is `-trimpath` doing its job. The numbers in
+the table below are therefore not one lucky run.
+
 **And the directions that matter — a demo that cannot fail proves nothing:**
 
 ```bash
