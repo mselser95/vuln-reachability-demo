@@ -1,0 +1,28 @@
+shape (a)  fixtures/called    yaml.Unmarshal  <- an affected symbol
+shape (b)  fixtures/uncalled  yaml.Marshal    <- not an affected symbol
+
+the dependency manifests, hashed:
+  go.mod  (a) 2947197704b16bfc475c925611ba5a3f46568938932f7ac6c175990e51c2879a
+  go.mod  (b) 2947197704b16bfc475c925611ba5a3f46568938932f7ac6c175990e51c2879a
+  go.sum  (a) 2abb673572548fb1eda751463c84547be85154b16fc0fb7a05cb20323a5b3828
+  go.sum  (b) 2abb673572548fb1eda751463c84547be85154b16fc0fb7a05cb20323a5b3828
+
+the difference between the two trees, comments and blank lines stripped
+(the comments differ, at length, and saying 'one line differs' while
+ showing a diff full of prose would be a claim contradicted by its own
+ evidence -- so the CODE is compared, and the count is printed):
+@@ -8,9 +8,10 @@
+ }
+ func main() {
+ 	var c cfg
+-	err := yaml.Unmarshal([]byte("name: reachable\n"), &c)
++	c.Name = "unreachable"
++	b, err := yaml.Marshal(c)
+ 	if err != nil {
+ 		panic(err)
+ 	}
+-	fmt.Println(c.Name)
++	fmt.Print(string(b))
+ }
+
+changed code lines: 5

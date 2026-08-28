@@ -1,0 +1,20 @@
+shape          | govulncheck (reachability, symbol) | syft+grype (inventory, module)
+---------------+------------------------------------+-------------------------------
+(a) called     | 3 CALLED  -> gate RED              | not scanned (a) - see note
+(b) uncalled   | 0 CALLED  -> gate GREEN            | 3 match(es) -> gate RED
+
+produced by:
+  govulncheck : govulncheck v1.7.0, db https://vuln.go.dev last modified 2026-08-27T19:52:28Z, scan_level=symbol, go go1.26.6
+  grype       : 0.117.0, db schema v6.1.9 built 2026-08-27T09:17:14Z
+  syft        : anchore/syft:v1.51.0
+
+note on the empty cell: shape (a) and shape (b) declare a BYTE-IDENTICAL
+dependency set (step 2 asserts it with cmp, not with prose), so their
+SBOMs carry the same component at the same version and grype returns the
+same 3 match(es). Scanning it again would print the same row twice
+and prove nothing new. The interesting cell is the one that DIVERGES.
+
+the row that matters is the bottom one:
+  one tree, one moment, two tools, opposite verdicts, neither wrong.
+  govulncheck answers 'is a known vulnerability REACHED?'  -> no.
+  grype answers      'is a known vulnerability PRESENT?'   -> yes.

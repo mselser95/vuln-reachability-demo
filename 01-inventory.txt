@@ -1,0 +1,33 @@
+This demo makes a claim about TOOLING SEMANTICS. There is no paper
+behind it and it does not cite one. The sources are govulncheck's own
+documented reachability model and the SBOM specifications; see README.md.
+
+host:
+  docker      29.3.1
+  arch        aarch64 / Docker Desktop
+  jq          jq-1.7.1-apple
+
+pinned images (pulled if absent):
+  present already (not pulled by this demo): golang:1.26.6-bookworm
+  present already (not pulled by this demo): golang:1.26.0-bookworm
+  present already (not pulled by this demo): anchore/syft:v1.51.0
+  present already (not pulled by this demo): anchore/grype:v0.117.0
+
+the SBOM scanner this demo would have preferred, and why it is not used:
+  osv-scanner is NOT installed on this machine and is not available
+    in this environment. It would have been the tighter comparison:
+    it reads the SAME OSV database govulncheck reads, so a difference
+    between the two could not be blamed on the two tools consulting
+    different advisory sources.
+  SUBSTITUTE: syft (CycloneDX SBOM) + grype (matcher), both pinned
+    container images. grype's database aggregates GitHub Security
+    Advisories, so it reports GHSA identifiers where govulncheck
+    reports GO- identifiers. Step 6 prints the CVE aliases beside
+    them so the two sets can be compared by a reader, rather than
+    asserted equal by this script.
+  WHAT THAT COSTS: the identifier spaces are aligned by hand in the
+    README table, not mechanically here. That is a real gap and it
+    is listed in README's 'what this does NOT prove'.
+
+govulncheck: v1.7.0, installed inside each toolchain container
+no ports are opened by this demo; nothing here listens.

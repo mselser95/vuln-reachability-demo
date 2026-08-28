@@ -1,0 +1,13 @@
+=== Symbol Results ===
+
+No vulnerabilities found.
+
+Your code is affected by 0 vulnerabilities.
+This scan also found 3 vulnerabilities in packages you import and 0
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
+
+--- provenance ---
+govulncheck v1.7.0, db https://vuln.go.dev last modified 2026-08-27T19:52:28Z, scan_level=symbol, go go1.26.6
+govulncheck exit code: 0

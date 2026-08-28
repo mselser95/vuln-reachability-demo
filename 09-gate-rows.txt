@@ -1,0 +1,22 @@
+fidelity of the copied classifier (exit 0):
+  PASS|probe-fidelity|both classifier lines are byte-identical to ~/dev/personal/production-skills/_shared/probes/verify-standard.sh
+        elif found=$(grep -m1 -E 'affected by [0-9]+ vulnerabilit' <<<"$vout"); then
+        if grep -qE "affected by 0 vulnerabilities|No vulnerabilities found" <<<"$vout"; then
+
+against shape (b) -- the tree with the vulnerable dependency it never calls:
+
+  gate A: vuln-scan only  (what production-skills' supply_chain.vuln_scan is today)
+    PASS|vuln-scan|govulncheck: 0 called vulnerabilities (ran under go1.26.6, but go.mod pins go1.26.0 -- CI installs the PINNED one, so this count may not describe what ships)
+    exit 0
+
+  gate B: vuln-scan + sbom-scan  (what this demo argues it should be)
+    PASS|vuln-scan|govulncheck: 0 called vulnerabilities (ran under go1.26.6, but go.mod pins go1.26.0 -- CI installs the PINNED one, so this count may not describe what ships)
+    FAIL|sbom-scan|grype 0.117.0: 3 vulnerable component match(es) in the SBOM — GHSA-6q6q-88xp-6f2r, GHSA-r88r-gmrh-7j83, GHSA-wxc4-f4m6-wwqv (vuln-db built 2026-08-27T09:17:14Z)
+    exit 1
+
+note the parenthetical the real probe attached to its own PASS above:
+  "ran under go1.26.6, but go.mod pins go1.26.0". That is the probe's
+  own toolchain guard firing, correctly, on this very run -- and step 8 is
+  what it is guarding against. The guard is a WARNING inside a PASS row,
+  so it does not change the exit code; a reader who takes the exit code
+  and discards the text loses exactly the caveat that mattered.

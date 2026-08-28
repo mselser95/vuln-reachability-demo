@@ -1,0 +1,18 @@
+fixtures/toolchain: 21 non-empty lines of Go, ZERO third-party dependencies.
+sha256(main.go) = ed543c86270f8c9fc59ab319a417bdc108201e414c74eb30eaf1368deeffd506
+The same bytes were scanned twice. Only the toolchain changed.
+
+toolchain                            | CALLED | imported | required | vuln-scan row
+-------------------------------------+--------+----------+----------+--------------
+go1.26.0 (golang:1.26.0-bookworm)    | 1      | 2        | 30       | FAIL (exit 1)
+go1.26.6 (golang:1.26.6-bookworm)    | 0      | 0        | 0        | PASS (exit 0)
+
+called under go1.26.0: GO-2026-4602
+called under go1.26.6: (none)
+
+both scans used the same govulncheck and the same database:
+  old: govulncheck v1.7.0, db https://vuln.go.dev last modified 2026-08-27T19:52:28Z, scan_level=symbol, go go1.26.0
+  new: govulncheck v1.7.0, db https://vuln.go.dev last modified 2026-08-27T19:52:28Z, scan_level=symbol, go go1.26.6
+
+FAIL|vuln-scan|Your code is affected by 1 vulnerability from the Go standard library. (under go1.26.0)
+PASS|vuln-scan|govulncheck: 0 called vulnerabilities (ran under go1.26.6, but go.mod pins go1.26.0 -- CI installs the PINNED one, so this count may not describe what ships)

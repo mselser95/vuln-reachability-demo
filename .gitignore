@@ -1,0 +1,10 @@
+# Scratch working dir for one run. Everything in it is intermediate: raw JSON
+# the numbered evidence files are derived from, container stderr, and the
+# generated fixture copy the negative path builds. Deleted by teardown.sh.
+build/
+
+# Which images THIS machine pulled, so teardown removes exactly those and not
+# an image someone else's work put here. Machine-local by definition.
+.vrd-pulled-images
+
+.DS_Store

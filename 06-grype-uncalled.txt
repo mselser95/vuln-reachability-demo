@@ -1,0 +1,16 @@
+grype 0.117.0
+vulnerability database: schema v6.1.9, built 2026-08-27T09:17:14Z
+
+NAME              INSTALLED  FIXED IN  TYPE       VULNERABILITY        SEVERITY  EPSS         RISK  
+gopkg.in/yaml.v2  v2.2.2     2.2.8     go-module  GHSA-wxc4-f4m6-wwqv  Medium    3.1% (86th)  1.8   
+gopkg.in/yaml.v2  v2.2.2     2.2.4     go-module  GHSA-6q6q-88xp-6f2r  High      1.7% (75th)  1.3   
+gopkg.in/yaml.v2  v2.2.2     2.2.3     go-module  GHSA-r88r-gmrh-7j83  Medium    0.4% (34th)  0.2
+
+identifiers, with aliases -- grype speaks GHSA, govulncheck speaks GO-:
+  GHSA-wxc4-f4m6-wwqv  severity=Medium  fixed-in=2.2.8  aliases=CVE-2019-11254
+  GHSA-6q6q-88xp-6f2r  severity=High  fixed-in=2.2.4  aliases=CVE-2022-3064
+  GHSA-r88r-gmrh-7j83  severity=Medium  fixed-in=2.2.3  aliases=CVE-2021-4235
+
+grype wrote this to stderr, and it is kept rather than silenced --
+it is the tool stating its own granularity, which is the whole subject:
+  [0000]  WARN go binary packages were found but none carry function symbols; go vulnerability matching falls back to module granularity and may report false positives. if scanning an SBOM, regenerate it with symbol capture enabled for more precise results.
